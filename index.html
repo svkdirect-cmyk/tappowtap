@@ -2,11 +2,9 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hamster Combat</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         * {
             margin: 0;
@@ -306,6 +304,331 @@
             cursor: not-allowed;
         }
 
+        /* Карточки комбо */
+        .combos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .combo-card {
+            background-color: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 15px;
+            border: 1px solid #333;
+            transition: all 0.3s;
+            position: relative;
+            text-align: center;
+        }
+
+        .combo-card:hover {
+            border-color: var(--accent-color);
+        }
+
+        .combo-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            background-color: var(--bg-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 32px;
+            overflow: hidden;
+        }
+
+        .combo-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .combo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .combo-name {
+            font-weight: bold;
+            font-size: 16px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .combo-level {
+            background-color: var(--bg-tertiary);
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .combo-status {
+            background-color: var(--bg-tertiary);
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        .combo-stats {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .combo-timer {
+            font-size: 12px;
+            color: var(--warning);
+            margin-bottom: 5px;
+        }
+
+        .combo-button {
+            width: 100%;
+            padding: 8px;
+            background-color: var(--accent-color);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .combo-button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .combo-button:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+        }
+
+        .combo-owned {
+            background-color: var(--success);
+        }
+
+        .combo-max {
+            background-color: var(--warning);
+        }
+
+        /* Списки */
+        .friends-list, .levels-list {
+            margin-top: 20px;
+        }
+
+        .friend-item, .level-item {
+            background-color: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #333;
+        }
+
+        .friend-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--bg-tertiary);
+            margin-right: 15px;
+            overflow: hidden;
+        }
+
+        .friend-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .friend-info {
+            flex: 1;
+        }
+
+        .friend-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .friend-level {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .friend-coins {
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        /* Уровни */
+        .level-item {
+            justify-content: space-between;
+        }
+
+        .level-info {
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .level-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        .level-text {
+            flex: 1;
+        }
+
+        .level-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .level-requirement {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .level-status {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .level-active {
+            background-color: var(--success);
+        }
+
+        .level-locked {
+            background-color: var(--bg-tertiary);
+            color: var(--text-secondary);
+        }
+
+        /* Настройки профиля */
+        .profile-section {
+            background-color: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+        }
+
+        .profile-section h3 {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        .profile-avatar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .avatar-upload {
+            margin-left: 20px;
+        }
+
+        .avatar-upload input {
+            display: none;
+        }
+
+        .avatar-upload label {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .avatar-upload label:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .profile-field {
+            margin-bottom: 15px;
+        }
+
+        .profile-field label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .profile-field input, .profile-field select, .profile-field textarea {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--bg-tertiary);
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: var(--text-primary);
+        }
+
+        .profile-field textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--danger);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: #d32f2f;
+        }
+
+        /* TON кошелек */
+        .wallet-section {
+            background-color: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+        }
+
+        .wallet-address {
+            background-color: var(--bg-tertiary);
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 15px 0;
+            word-break: break-all;
+        }
+
+        .connect-wallet {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-color);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .connect-wallet:hover {
+            background-color: var(--accent-hover);
+        }
+
         /* Автокликер */
         .autoclicker-info {
             background-color: var(--bg-secondary);
@@ -337,6 +660,239 @@
             color: var(--text-secondary);
         }
 
+        /* Приглашение друзей */
+        .invite-section {
+            background-color: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+
+        .invite-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .invite-icon {
+            font-size: 24px;
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+
+        .invite-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+        }
+
+        .invite-stat {
+            text-align: center;
+        }
+
+        .invite-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .invite-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .invite-button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--success);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .invite-button:hover {
+            background-color: #45a049;
+        }
+
+        .referral-link {
+            background-color: var(--bg-tertiary);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-family: monospace;
+            word-break: break-all;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .copy-btn {
+            background-color: var(--accent-color);
+            border: none;
+            border-radius: 3px;
+            color: white;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Админка */
+        .admin-section {
+            background-color: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+        }
+
+        .admin-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .admin-button {
+            padding: 10px 15px;
+            background-color: var(--accent-color);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            flex: 1;
+            transition: background-color 0.3s;
+        }
+
+        .admin-button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .admin-form {
+            display: none;
+            background-color: var(--bg-tertiary);
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--bg-secondary);
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: var(--text-primary);
+        }
+
+        .form-group textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        .image-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .image-option {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            background-color: var(--bg-secondary);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .image-option.active {
+            background-color: var(--accent-color);
+        }
+
+        .image-preview {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 5px;
+            border-radius: 5px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .form-actions button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .save-btn {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .cancel-btn {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 400px) {
+            .upgrades, .combos {
+                grid-template-columns: 1fr;
+            }
+            
+            .clicker-button {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .paw-icon {
+                font-size: 70px;
+            }
+        }
+
         /* Языковой переключатель */
         .language-switcher {
             display: flex;
@@ -359,22 +915,6 @@
             background-color: var(--accent-color);
             border-color: var(--accent-color);
         }
-
-        /* Адаптивность */
-        @media (max-width: 400px) {
-            .upgrades {
-                grid-template-columns: 1fr;
-            }
-            
-            .clicker-button {
-                width: 180px;
-                height: 180px;
-            }
-            
-            .paw-icon {
-                font-size: 70px;
-            }
-        }
     </style>
 </head>
 <body>
@@ -393,7 +933,7 @@
             <div class="coins" id="coins">0</div>
         </div>
 
-        <!-- Основной контент -->
+        <!-- Основной контент (меняется в зависимости от вкладки) -->
         <div id="game-page" class="page active">
             <div class="clicker-container">
                 <div class="clicker-button" id="clicker">
@@ -401,77 +941,224 @@
                         <i class="fas fa-paw"></i>
                     </div>
                 </div>
-                <div class="click-info" id="click-info">Нажимай на лапку, чтобы зарабатывать монеты!</div>
+                <div class="click-info">Нажимай на лапку, чтобы зарабатывать монеты!</div>
             </div>
 
-            <h3 id="upgrades-title">Прокачка</h3>
+            <h3>Прокачка</h3>
             <div class="upgrades" id="upgrades-container">
                 <!-- Улучшения будут добавлены через JS -->
             </div>
 
             <div class="autoclicker-info">
-                <h3 id="autoclicker-title">Автокликер</h3>
+                <h3>Автокликер</h3>
                 <div class="autoclicker-stats">
                     <div class="stat">
-                        <div class="stat-value" id="autoclicker-level">0</div>
-                        <div class="stat-label" id="autoclicker-level-label">Уровень</div>
+                        <div class="stat-value" id="autoclicker-level">1</div>
+                        <div class="stat-label">Уровень</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-value" id="autoclicker-power">0/с</div>
-                        <div class="stat-label" id="autoclicker-power-label">Мощность</div>
+                        <div class="stat-value" id="autoclicker-power">1/с</div>
+                        <div class="stat-label">Мощность</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-value" id="autoclicker-cost">1.5K</div>
-                        <div class="stat-label" id="autoclicker-cost-label">Стоимость</div>
+                        <div class="stat-value" id="autoclicker-cost">100</div>
+                        <div class="stat-label">Стоимость</div>
                     </div>
                 </div>
-                <button class="upgrade-button" id="upgrade-autoclicker" style="margin-top: 10px;">Активировать за 1.5K</button>
+                <button class="upgrade-button" id="upgrade-autoclicker" style="margin-top: 10px;">Улучшить автокликер</button>
+            </div>
+        </div>
+
+        <div id="friends-page" class="page">
+            <!-- Секция приглашения друзей -->
+            <div class="invite-section">
+                <div class="invite-header">
+                    <div class="invite-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Пригласи друзей</h3>
+                </div>
+                <p style="margin-bottom: 15px; color: var(--text-secondary);">
+                    Приглашай друзей и получай <span style="color: var(--success); font-weight: bold;">10,000 монет</span> за каждого!
+                </p>
+                
+                <div class="invite-stats">
+                    <div class="invite-stat">
+                        <div class="invite-value" id="invited-count">0</div>
+                        <div class="invite-label">Приглашено</div>
+                    </div>
+                    <div class="invite-stat">
+                        <div class="invite-value" id="earned-from-refs">0</div>
+                        <div class="invite-label">Заработано</div>
+                    </div>
+                </div>
+
+                <div class="referral-link">
+                    <span id="referral-link-text">https://t.me/hamster_combat_bot?start=ref123456</span>
+                    <button class="copy-btn" id="copy-ref-link">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+
+                <button class="invite-button" id="invite-friends-btn">
+                    <i class="fab fa-telegram"></i>
+                    Пригласить друзей
+                </button>
+            </div>
+
+            <h3>Друзья</h3>
+            <div class="friends-list" id="friends-list">
+                <!-- Список друзей будет добавлен через JS -->
+            </div>
+        </div>
+
+        <div id="levels-page" class="page">
+            <h3>Уровни</h3>
+            <div class="levels-list" id="levels-list">
+                <!-- Список уровней будет добавлен через JS -->
+            </div>
+        </div>
+
+        <div id="combos-page" class="page">
+            <h3>Комбо-карты</h3>
+            <p style="margin-bottom: 15px; color: var(--text-secondary);">Покупайте комбо-карты для получения бонусов</p>
+            <div class="combos" id="combos-container">
+                <!-- Комбо-карты будут добавлены через JS -->
             </div>
         </div>
 
         <div id="profile-page" class="page">
             <div class="profile-section">
-                <h3 id="profile-title">Профиль</h3>
+                <h3>Профиль</h3>
                 <div class="profile-avatar">
                     <div class="avatar">
                         <i class="fas fa-user" style="font-size: 24px; color: var(--text-secondary);"></i>
                     </div>
                     <div class="avatar-upload">
                         <input type="file" id="avatar-input" accept="image/*">
-                        <label for="avatar-input" id="avatar-upload-label">Изменить аватар</label>
+                        <label for="avatar-input">Изменить аватар</label>
                     </div>
                 </div>
                 <div class="profile-field">
-                    <label for="profile-name" id="username-label">Имя пользователя</label>
+                    <label for="profile-name">Имя пользователя</label>
                     <input type="text" id="profile-name" value="Игрок">
                 </div>
             </div>
 
             <div class="profile-section">
-                <h3 id="language-title">Язык</h3>
-                <div class="language-switcher">
-                    <button class="lang-btn active" data-lang="ru">Русский</button>
-                    <button class="lang-btn" data-lang="en">English</button>
-                </div>
-            </div>
-
-            <div class="profile-section">
-                <h3 id="stats-title">Статистика</h3>
+                <h3>Статистика</h3>
                 <div class="profile-field">
-                    <label id="total-clicks-label">Всего кликов</label>
+                    <label>Всего кликов</label>
                     <input type="text" id="total-clicks" value="0" readonly>
                 </div>
                 <div class="profile-field">
-                    <label id="total-coins-label">Монет заработано</label>
+                    <label>Монет заработано</label>
                     <input type="text" id="total-coins" value="0" readonly>
                 </div>
                 <div class="profile-field">
-                    <label id="multiplier-label">Множитель</label>
+                    <label>Множитель</label>
                     <input type="text" id="multiplier" value="1x" readonly>
+                </div>
+                <div class="profile-field">
+                    <label>Приглашено друзей</label>
+                    <input type="text" id="profile-invited-count" value="0" readonly>
+                </div>
+                <div class="profile-field">
+                    <label>Заработано с рефералов</label>
+                    <input type="text" id="profile-ref-earnings" value="0" readonly>
                 </div>
             </div>
 
+            <div class="wallet-section">
+                <h3>TON Кошелек</h3>
+                <p>Привяжите TON кошелек для вывода средств</p>
+                <div class="wallet-address" id="wallet-address">Не привязан</div>
+                <button class="connect-wallet" id="connect-wallet">Привязать кошелек</button>
+            </div>
+
             <button class="logout-btn" id="logout-btn">Выйти из аккаунта</button>
+        </div>
+
+        <!-- Админка -->
+        <div id="admin-page" class="page">
+            <div class="admin-section">
+                <h3>Админ-панель</h3>
+                <div class="admin-controls">
+                    <button class="admin-button" id="add-combo-btn">Добавить комбо-карту</button>
+                    <button class="admin-button" id="view-combos-btn">Просмотр карт</button>
+                </div>
+
+                <div class="admin-form" id="combo-form">
+                    <h4>Добавить/Редактировать комбо-карту</h4>
+                    <div class="form-group">
+                        <label for="combo-image-type">Тип изображения</label>
+                        <div class="image-options">
+                            <div class="image-option active" data-type="icon">
+                                <div class="image-preview">🐹</div>
+                                <div>Иконка</div>
+                            </div>
+                            <div class="image-option" data-type="image">
+                                <div class="image-preview"><i class="fas fa-image"></i></div>
+                                <div>Изображение</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group" id="icon-group">
+                        <label for="combo-icon">Иконка (эмодзи)</label>
+                        <input type="text" id="combo-icon" placeholder="🐹">
+                    </div>
+                    <div class="form-group" id="image-group" style="display: none;">
+                        <label for="combo-image">Изображение</label>
+                        <input type="file" id="combo-image" accept="image/*">
+                        <div class="image-preview" id="image-preview" style="margin-top: 10px;"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="combo-name">Название</label>
+                        <input type="text" id="combo-name" placeholder="Быстрые лапки">
+                    </div>
+                    <div class="form-group">
+                        <label for="combo-description">Описание</label>
+                        <textarea id="combo-description" placeholder="Увеличивает скорость клика на 10%"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="combo-price">Цена</label>
+                        <input type="number" id="combo-price" placeholder="5000">
+                    </div>
+                    <div class="form-group">
+                        <label for="combo-type">Тип карты</label>
+                        <select id="combo-type">
+                            <option value="permanent">Постоянная</option>
+                            <option value="temporary">Временная</option>
+                            <option value="multiplier">Усилитель множителя</option>
+                            <option value="reward">Разовая награда</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="combo-max-level">Максимальный уровень (0 = без уровня)</label>
+                        <input type="number" id="combo-max-level" min="0" value="0">
+                    </div>
+                    <div class="form-group" id="duration-group" style="display: none;">
+                        <label for="combo-duration">Время действия (секунды)</label>
+                        <input type="number" id="combo-duration" placeholder="3600">
+                    </div>
+                    <div class="form-group" id="multiplier-group" style="display: none;">
+                        <label for="combo-multiplier">Множитель</label>
+                        <input type="number" id="combo-multiplier" step="0.1" placeholder="1.5">
+                    </div>
+                    <div class="form-group" id="reward-group" style="display: none;">
+                        <label for="combo-reward">Размер награды</label>
+                        <input type="number" id="combo-reward" placeholder="10000">
+                    </div>
+                    <div class="form-actions">
+                        <button class="save-btn" id="save-combo">Сохранить</button>
+                        <button class="cancel-btn" id="cancel-combo">Отмена</button>
+                    </div>
+                </div>
+
+                <div class="admin-combos-list" id="admin-combos-list">
+                    <!-- Список комбо-карт для админа -->
+                </div>
+            </div>
         </div>
     </div>
 
@@ -479,146 +1166,96 @@
     <div class="tabs">
         <div class="tab active" data-tab="game-page">
             <i class="fas fa-paw"></i>
-            <span id="tab-game">Игра</span>
+            <span>Игра</span>
         </div>
-        <div class="tab" data-tab="profile-page">
-            <i class="fas fa-user"></i>
-            <span id="tab-profile">Профиль</span>
+        <div class="tab" data-tab="friends-page">
+            <i class="fas fa-users"></i>
+            <span>Друзья</span>
+        </div>
+        <div class="tab" data-tab="levels-page">
+            <i class="fas fa-trophy"></i>
+            <span>Уровни</span>
+        </div>
+        <div class="tab" data-tab="combos-page">
+            <i class="fas fa-layer-group"></i>
+            <span>Комбо</span>
+        </div>
+        <div class="tab" data-tab="admin-page">
+            <i class="fas fa-cog"></i>
+            <span>Админ</span>
         </div>
     </div>
 
     <script>
-        // Telegram Web App API
-        let tg = window.Telegram.WebApp;
-
-        // Инициализация Telegram Web App
-        tg.expand();
-        tg.enableClosingConfirmation();
-        tg.BackButton.show();
-
         // Данные игры
-        const defaultGameData = {
-            coins: 0,
+        const gameData = {
+            coins: 100000,
             clicks: 0,
             level: 1,
             multiplier: 1,
             autoclicker: {
-                level: 0, // 0 = не активирован
-                power: 0,
-                cost: 1500,
-                maxLevel: 7
+                level: 1,
+                power: 1,
+                cost: 100
+            },
+            referral: {
+                code: "ref123456",
+                invitedFriends: 0,
+                earnedFromReferrals: 0
             },
             upgrades: [
-                { id: 1, name: "Усиленные лапки", level: 0, cost: 100, multiplier: 0.1, maxLevel: 9 },
-                { id: 2, name: "Энергетик", level: 0, cost: 500, multiplier: 0.5, maxLevel: 9 },
-                { id: 3, name: "Тренировка", level: 0, cost: 1000, multiplier: 1, maxLevel: 9 }
+                { id: 1, name: "Усиленные лапы", level: 0, cost: 100, multiplier: 0.1 },
+                { id: 2, name: "Энергетик", level: 0, cost: 500, multiplier: 0.5 },
+                { id: 3, name: "Тренировка", level: 0, cost: 1000, multiplier: 1 },
+                { id: 4, name: "Протеин", level: 0, cost: 5000, multiplier: 5 },
+                { id: 5, name: "Стероиды", level: 0, cost: 15000, multiplier: 10 },
+                { id: 6, name: "Мутация", level: 0, cost: 50000, multiplier: 25 }
             ],
-            language: 'ru'
-        };
-
-        // Загрузка данных из localStorage или использование данных Telegram
-        let gameData = loadGameData();
-
-        // Функция загрузки данных
-        function loadGameData() {
-            // Пытаемся получить данные из Telegram Cloud Storage
-            if (tg && tg.CloudStorage) {
-                const savedData = tg.CloudStorage.getItem('gameData');
-                if (savedData) {
-                    return JSON.parse(savedData);
+            combos: [
+                { 
+                    id: 1, 
+                    name: "Быстрые лапки", 
+                    image: "⚡",
+                    imageType: "icon",
+                    description: "Увеличивает скорость клика на 10%", 
+                    price: 5000, 
+                    type: "permanent",
+                    level: 0,
+                    maxLevel: 3,
+                    owned: false
+                },
+                { 
+                    id: 2, 
+                    name: "Золотая клетка", 
+                    image: "💰",
+                    imageType: "icon",
+                    description: "Удваивает доход с автокликера", 
+                    price: 15000, 
+                    type: "permanent",
+                    level: 0,
+                    maxLevel: 0, // Без уровня
+                    owned: false
                 }
-            }
-            
-            // Если нет данных в Telegram, пробуем localStorage
-            const localData = localStorage.getItem('hamsterCombatData');
-            if (localData) {
-                return JSON.parse(localData);
-            }
-            
-            // Если нет сохраненных данных, используем данные Telegram пользователя
-            const user = tg.initDataUnsafe?.user;
-            if (user) {
-                defaultGameData.username = user.first_name || 'Игрок';
-                if (user.last_name) {
-                    defaultGameData.username += ' ' + user.last_name;
-                }
-            }
-            
-            return {...defaultGameData};
-        }
-
-        // Функция сохранения данных
-        function saveGameData() {
-            const dataToSave = JSON.stringify(gameData);
-            
-            // Сохраняем в Telegram Cloud Storage
-            if (tg && tg.CloudStorage) {
-                tg.CloudStorage.setItem('gameData', dataToSave);
-            }
-            
-            // Дублируем в localStorage для надежности
-            localStorage.setItem('hamsterCombatData', dataToSave);
-        }
-
-        // Автосохранение каждые 30 секунд
-        setInterval(saveGameData, 30000);
-
-        // Сохранение при закрытии приложения
-        window.addEventListener('beforeunload', saveGameData);
-        tg.onEvent('viewportChanged', saveGameData);
-
-        // Локализация
-        const translations = {
-            ru: {
-                clickInfo: "Нажимай на лапку, чтобы зарабатывать монеты!",
-                upgradesTitle: "Прокачка",
-                autoclickerTitle: "Автокликер",
-                autoclickerLevel: "Уровень",
-                autoclickerPower: "Мощность",
-                autoclickerCost: "Стоимость",
-                activateAutoclicker: "Активировать за 1.5K",
-                upgradeAutoclicker: "Улучшить за",
-                maxLevel: "MAX",
-                profileTitle: "Профиль",
-                usernameLabel: "Имя пользователя",
-                languageTitle: "Язык",
-                statsTitle: "Статистика",
-                totalClicks: "Всего кликов",
-                totalCoins: "Монет заработано",
-                multiplier: "Множитель",
-                logout: "Выйти из аккаунта",
-                changeAvatar: "Изменить аватар",
-                tabGame: "Игра",
-                tabProfile: "Профиль",
-                coins: "монет",
-                upgrade: "Улучшить",
-                notEnoughCoins: "Недостаточно монет"
-            },
-            en: {
-                clickInfo: "Click on the paw to earn coins!",
-                upgradesTitle: "Upgrades",
-                autoclickerTitle: "Autoclicker",
-                autoclickerLevel: "Level",
-                autoclickerPower: "Power",
-                autoclickerCost: "Cost",
-                activateAutoclicker: "Activate for 1.5K",
-                upgradeAutoclicker: "Upgrade for",
-                maxLevel: "MAX",
-                profileTitle: "Profile",
-                usernameLabel: "Username",
-                languageTitle: "Language",
-                statsTitle: "Statistics",
-                totalClicks: "Total Clicks",
-                totalCoins: "Coins Earned",
-                multiplier: "Multiplier",
-                logout: "Log Out",
-                changeAvatar: "Change Avatar",
-                tabGame: "Game",
-                tabProfile: "Profile",
-                coins: "coins",
-                upgrade: "Upgrade",
-                notEnoughCoins: "Not enough coins"
-            }
+            ],
+            friends: [
+                { id: 1, name: "Хомяк_Боец", level: 5, coins: 1250000, avatar: "🐹", isReferral: true },
+                { id: 2, name: "Бегун_3000", level: 3, coins: 450000, avatar: "🐹", isReferral: false }
+            ],
+            levels: [
+                { level: 1, name: "Начинающий", icon: "🐣", requirement: 0 },
+                { level: 2, name: "Опытный бегун", icon: "🏃", requirement: 100000 },
+                { level: 3, name: "Силач", icon: "💪", requirement: 400000 },
+                { level: 4, name: "Воин", icon: "⚔️", requirement: 750000 },
+                { level: 5, name: "Чемпион", icon: "🏆", requirement: 1500000 },
+                { level: 6, name: "Мастер", icon: "🎯", requirement: 3000000 },
+                { level: 7, name: "Легенда", icon: "🌟", requirement: 5000000 },
+                { level: 8, name: "Император", icon: "👑", requirement: 7000000 },
+                { level: 9, name: "БОГ ХОМЯКОВ", icon: "😇", requirement: 10000000 }
+            ],
+            walletConnected: false,
+            walletAddress: null,
+            activeCombos: [],
+            isAdmin: true
         };
 
         // Функция для форматирования чисел
@@ -635,46 +1272,54 @@
             return num.toString();
         }
 
-        // Функция для перевода текста
-        function translate(key) {
-            return translations[gameData.language][key] || key;
-        }
-
-        // Функция для применения перевода ко всем элементам
-        function applyTranslations() {
-            document.getElementById('click-info').textContent = translate('clickInfo');
-            document.getElementById('upgrades-title').textContent = translate('upgradesTitle');
-            document.getElementById('autoclicker-title').textContent = translate('autoclickerTitle');
-            document.getElementById('autoclicker-level-label').textContent = translate('autoclickerLevel');
-            document.getElementById('autoclicker-power-label').textContent = translate('autoclickerPower');
-            document.getElementById('autoclicker-cost-label').textContent = translate('autoclickerCost');
-            document.getElementById('profile-title').textContent = translate('profileTitle');
-            document.getElementById('username-label').textContent = translate('usernameLabel');
-            document.getElementById('language-title').textContent = translate('languageTitle');
-            document.getElementById('stats-title').textContent = translate('statsTitle');
-            document.getElementById('total-clicks-label').textContent = translate('totalClicks');
-            document.getElementById('total-coins-label').textContent = translate('totalCoins');
-            document.getElementById('multiplier-label').textContent = translate('multiplier');
-            document.getElementById('logout-btn').textContent = translate('logout');
-            document.getElementById('avatar-upload-label').textContent = translate('changeAvatar');
-            document.getElementById('tab-game').textContent = translate('tabGame');
-            document.getElementById('tab-profile').textContent = translate('tabProfile');
-            
-            updateAutoclickerButton();
-            updateUI();
-        }
-
         // Функция для обновления интерфейса
         function updateUI() {
+            // Обновляем монеты
             document.getElementById('coins').textContent = formatNumber(gameData.coins);
             document.getElementById('total-coins').value = formatNumber(gameData.coins);
-            document.getElementById('total-clicks').value = formatNumber(gameData.clicks);
-            document.getElementById('multiplier').value = gameData.multiplier.toFixed(1) + 'x';
-            document.getElementById('username').textContent = gameData.username || 'Игрок';
-            document.getElementById('profile-name').value = gameData.username || 'Игрок';
             
+            // Обновляем уровень
+            const currentLevel = gameData.levels.find(l => l.level === gameData.level);
+            document.getElementById('user-level').textContent = `Уровень ${gameData.level}: ${currentLevel.name}`;
+            
+            // Обновляем клики
+            document.getElementById('total-clicks').value = formatNumber(gameData.clicks);
+            
+            // Обновляем множитель
+            document.getElementById('multiplier').value = gameData.multiplier.toFixed(1) + 'x';
+            
+            // Обновляем реферальную статистику
+            document.getElementById('invited-count').textContent = gameData.referral.invitedFriends;
+            document.getElementById('earned-from-refs').textContent = formatNumber(gameData.referral.earnedFromReferrals);
+            document.getElementById('profile-invited-count').value = gameData.referral.invitedFriends;
+            document.getElementById('profile-ref-earnings').value = formatNumber(gameData.referral.earnedFromReferrals);
+            
+            // Обновляем реферальную ссылку
+            document.getElementById('referral-link-text').textContent = `https://t.me/hamster_combat_bot?start=${gameData.referral.code}`;
+            
+            // Обновляем улучшения
             updateUpgrades();
+            
+            // Обновляем комбо-карты
+            updateCombos();
+            
+            // Обновляем список друзей
+            updateFriendsList();
+            
+            // Обновляем список уровней
+            updateLevelsList();
+            
+            // Обновляем кошелек
+            updateWallet();
+            
+            // Обновляем автокликер
             updateAutoclicker();
+            
+            // Обновляем админ-список
+            updateAdminCombosList();
+            
+            // Проверяем уровень игрока
+            checkLevelUp();
         }
 
         // Функция для обновления улучшений
@@ -683,103 +1328,441 @@
             container.innerHTML = '';
             
             gameData.upgrades.forEach(upgrade => {
-                const cost = Math.floor(upgrade.cost * Math.pow(1.5, upgrade.level));
-                const canAfford = gameData.coins >= cost;
-                const isMaxLevel = upgrade.level >= upgrade.maxLevel;
-                const levelText = isMaxLevel ? translate('maxLevel') : `Ур. ${upgrade.level}`;
-                const buttonText = isMaxLevel ? translate('maxLevel') : (canAfford ? `${translate('upgrade')} ${formatNumber(cost)}` : translate('notEnoughCoins'));
-                const buttonClass = isMaxLevel ? 'upgrade-button upgrade-max' : 'upgrade-button';
-                
                 const upgradeElement = document.createElement('div');
                 upgradeElement.className = 'upgrade-card';
+                
+                const cost = Math.floor(upgrade.cost * Math.pow(1.5, upgrade.level));
+                const canAfford = gameData.coins >= cost;
+                
                 upgradeElement.innerHTML = `
                     <div class="upgrade-header">
                         <div class="upgrade-name">${upgrade.name}</div>
-                        <div class="upgrade-level">${levelText}</div>
+                        <div class="upgrade-level">Ур. ${upgrade.level}</div>
                     </div>
                     <div class="upgrade-stats">
                         <div>+${upgrade.multiplier} к множителю</div>
-                        <div>${isMaxLevel ? '-' : formatNumber(cost)} ${translate('coins')}</div>
+                        <div>${formatNumber(cost)} монет</div>
                     </div>
-                    <button class="${buttonClass}" ${isMaxLevel || !canAfford ? 'disabled' : ''}>
-                        ${buttonText}
+                    <button class="upgrade-button" ${canAfford ? '' : 'disabled'}>
+                        ${canAfford ? 'Улучшить' : 'Недостаточно монет'}
                     </button>
                 `;
                 
                 const button = upgradeElement.querySelector('.upgrade-button');
-                if (!isMaxLevel) {
-                    button.addEventListener('click', () => {
-                        if (canAfford) {
-                            gameData.coins -= cost;
-                            upgrade.level++;
-                            gameData.multiplier += upgrade.multiplier;
-                            updateUI();
-                            saveGameData();
-                        }
-                    });
-                }
+                button.addEventListener('click', () => {
+                    if (canAfford) {
+                        gameData.coins -= cost;
+                        upgrade.level++;
+                        gameData.multiplier += upgrade.multiplier;
+                        updateUI();
+                    }
+                });
                 
                 container.appendChild(upgradeElement);
             });
         }
 
-        // Функция для обновления кнопки автокликера
-        function updateAutoclickerButton() {
-            const button = document.getElementById('upgrade-autoclicker');
-            const isMaxLevel = gameData.autoclicker.level >= gameData.autoclicker.maxLevel;
+        // Функция для обновления комбо-карт
+        function updateCombos() {
+            const container = document.getElementById('combos-container');
+            container.innerHTML = '';
             
-            if (gameData.autoclicker.level === 0) {
-                const canAfford = gameData.coins >= gameData.autoclicker.cost;
-                button.textContent = canAfford ? translate('activateAutoclicker') : `${translate('activateAutoclicker')}`;
-                button.disabled = !canAfford;
-            } else if (isMaxLevel) {
-                button.textContent = translate('maxLevel');
-                button.disabled = true;
-                button.className = 'upgrade-button upgrade-max';
-            } else {
-                const canAfford = gameData.coins >= gameData.autoclicker.cost;
-                button.textContent = canAfford ? `${translate('upgradeAutoclicker')} ${formatNumber(gameData.autoclicker.cost)}` : translate('notEnoughCoins');
-                button.disabled = !canAfford;
-                button.className = 'upgrade-button';
+            gameData.combos.forEach(combo => {
+                const comboElement = document.createElement('div');
+                comboElement.className = 'combo-card';
+                
+                const canAfford = gameData.coins >= combo.price && !combo.owned;
+                const isMaxLevel = combo.maxLevel > 0 && combo.level >= combo.maxLevel;
+                const levelText = combo.maxLevel > 0 ? `Уровень ${combo.level}/${combo.maxLevel}` : '';
+                const buttonText = combo.owned ? 
+                    (isMaxLevel ? 'MAX' : `Улучшить ${formatNumber(combo.price)}`) : 
+                    (canAfford ? `Купить ${formatNumber(combo.price)}` : 'Недостаточно монет');
+                const buttonClass = combo.owned ? 
+                    (isMaxLevel ? 'combo-button combo-max' : 'combo-button combo-owned') : 
+                    'combo-button';
+                
+                let timerHTML = '';
+                if (combo.type === 'temporary' && combo.owned) {
+                    timerHTML = `<div class="combo-timer">⏰ 59:59</div>`;
+                }
+                
+                // Отображение изображения
+                let imageHTML = '';
+                if (combo.imageType === 'icon') {
+                    imageHTML = `<div class="combo-image">${combo.image}</div>`;
+                } else {
+                    imageHTML = `<div class="combo-image"><img src="${combo.image}" alt="${combo.name}"></div>`;
+                }
+                
+                comboElement.innerHTML = `
+                    ${imageHTML}
+                    <div class="combo-header">
+                        <div class="combo-name">${combo.name}</div>
+                        ${combo.maxLevel > 0 ? `<div class="combo-level">${levelText}</div>` : ''}
+                    </div>
+                    <div class="combo-stats">
+                        ${combo.description}
+                    </div>
+                    ${timerHTML}
+                    <button class="${buttonClass}" ${(combo.owned && isMaxLevel) || !canAfford ? 'disabled' : ''}>
+                        ${buttonText}
+                    </button>
+                `;
+                
+                const button = comboElement.querySelector('.combo-button');
+                if (!combo.owned || !isMaxLevel) {
+                    button.addEventListener('click', () => {
+                        if (canAfford) {
+                            gameData.coins -= combo.price;
+                            if (!combo.owned) {
+                                combo.owned = true;
+                                combo.level = 1;
+                            } else {
+                                combo.level++;
+                            }
+                            
+                            // Применяем бонусы комбо-карт
+                            applyComboBonus(combo);
+                            updateUI();
+                        }
+                    });
+                }
+                
+                container.appendChild(comboElement);
+            });
+        }
+
+        // Функция для применения бонусов комбо-карт
+        function applyComboBonus(combo) {
+            switch(combo.type) {
+                case 'permanent':
+                    // Постоянные улучшения
+                    if (combo.name.includes("Быстрые лапки")) {
+                        gameData.multiplier *= 1.1;
+                    } else if (combo.name.includes("Золотая клетка")) {
+                        gameData.autoclicker.power *= 2;
+                    }
+                    break;
+                case 'temporary':
+                    // Временные улучшения
+                    gameData.activeCombos.push({
+                        ...combo,
+                        endTime: Date.now() + (combo.duration * 1000)
+                    });
+                    gameData.multiplier += 0.5;
+                    break;
+                case 'multiplier':
+                    // Усилители множителя
+                    gameData.multiplier *= combo.multiplier;
+                    break;
+                case 'reward':
+                    // Разовые награды
+                    gameData.coins += combo.reward;
+                    break;
             }
         }
 
         // Функция для обновления автокликера
         function updateAutoclicker() {
-            if (gameData.autoclicker.level === 0) {
-                document.getElementById('autoclicker-level').textContent = '0';
-                document.getElementById('autoclicker-power').textContent = '0/с';
+            document.getElementById('autoclicker-level').textContent = gameData.autoclicker.level;
+            document.getElementById('autoclicker-power').textContent = gameData.autoclicker.power.toFixed(1) + '/с';
+            document.getElementById('autoclicker-cost').textContent = formatNumber(gameData.autoclicker.cost);
+            
+            const button = document.getElementById('upgrade-autoclicker');
+            const canAfford = gameData.coins >= gameData.autoclicker.cost;
+            
+            button.disabled = !canAfford;
+            button.textContent = canAfford ? 'Улучшить автокликер' : 'Недостаточно монет';
+        }
+
+        // Функция для обновления списка друзей
+        function updateFriendsList() {
+            const container = document.getElementById('friends-list');
+            container.innerHTML = '';
+            
+            // Подсчитываем рефералов
+            const referralFriends = gameData.friends.filter(friend => friend.isReferral);
+            gameData.referral.invitedFriends = referralFriends.length;
+            
+            gameData.friends.forEach(friend => {
+                const friendElement = document.createElement('div');
+                friendElement.className = 'friend-item';
+                
+                const referralBadge = friend.isReferral ? '<span style="color: var(--success); font-size: 10px; margin-left: 5px;">★</span>' : '';
+                
+                friendElement.innerHTML = `
+                    <div class="friend-avatar">
+                        ${friend.avatar}
+                    </div>
+                    <div class="friend-info">
+                        <div class="friend-name">${friend.name}${referralBadge}</div>
+                        <div class="friend-level">Уровень ${friend.level}</div>
+                    </div>
+                    <div class="friend-coins">${formatNumber(friend.coins)}</div>
+                `;
+                
+                container.appendChild(friendElement);
+            });
+        }
+
+        // Функция для обновления списка уровней
+        function updateLevelsList() {
+            const container = document.getElementById('levels-list');
+            container.innerHTML = '';
+            
+            gameData.levels.forEach(level => {
+                const levelElement = document.createElement('div');
+                levelElement.className = 'level-item';
+                
+                const isActive = gameData.level >= level.level;
+                const isCurrent = gameData.level === level.level;
+                const statusClass = isActive ? 'level-active' : 'level-locked';
+                const statusText = isCurrent ? 'Текущий' : (isActive ? 'Достигнут' : 'Заблокирован');
+                
+                levelElement.innerHTML = `
+                    <div class="level-info">
+                        <div class="level-icon">${level.icon}</div>
+                        <div class="level-text">
+                            <div class="level-name">${level.level}. ${level.name}</div>
+                            <div class="level-requirement">Требуется: ${formatNumber(level.requirement)} монет</div>
+                        </div>
+                    </div>
+                    <div class="level-status ${statusClass}">${statusText}</div>
+                `;
+                
+                container.appendChild(levelElement);
+            });
+        }
+
+        // Функция для проверки повышения уровня
+        function checkLevelUp() {
+            const nextLevel = gameData.levels.find(l => l.level === gameData.level + 1);
+            if (nextLevel && gameData.coins >= nextLevel.requirement) {
+                gameData.level++;
+                updateUI();
+            }
+        }
+
+        // Функция для обновления кошелька
+        function updateWallet() {
+            const walletAddress = document.getElementById('wallet-address');
+            const connectButton = document.getElementById('connect-wallet');
+            
+            if (gameData.walletConnected) {
+                walletAddress.textContent = gameData.walletAddress;
+                connectButton.textContent = 'Отвязать кошелек';
             } else {
-                document.getElementById('autoclicker-level').textContent = gameData.autoclicker.level;
-                document.getElementById('autoclicker-power').textContent = gameData.autoclicker.power.toFixed(1) + '/с';
+                walletAddress.textContent = 'Не привязан';
+                connectButton.textContent = 'Привязать кошелек';
+            }
+        }
+
+        // Функция для обновления списка комбо-карт в админке
+        function updateAdminCombosList() {
+            const container = document.getElementById('admin-combos-list');
+            container.innerHTML = '';
+            
+            if (gameData.combos.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-secondary);">Нет комбо-карт</p>';
+                return;
             }
             
-            document.getElementById('autoclicker-cost').textContent = formatNumber(gameData.autoclicker.cost);
-            updateAutoclickerButton();
+            gameData.combos.forEach(combo => {
+                const comboElement = document.createElement('div');
+                comboElement.className = 'combo-card';
+                comboElement.innerHTML = `
+                    <div class="combo-image">${combo.image}</div>
+                    <div class="combo-header">
+                        <div class="combo-name">${combo.name}</div>
+                        <div class="combo-status">${formatNumber(combo.price)}</div>
+                    </div>
+                    <div class="combo-stats">
+                        ${combo.description}
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 10px;">
+                        Тип: ${getComboTypeName(combo.type)}
+                    </div>
+                    <div class="form-actions">
+                        <button class="admin-button edit-combo" data-id="${combo.id}">Редактировать</button>
+                        <button class="cancel-btn delete-combo" data-id="${combo.id}">Удалить</button>
+                    </div>
+                `;
+                
+                container.appendChild(comboElement);
+            });
+            
+            // Добавляем обработчики для кнопок редактирования и удаления
+            document.querySelectorAll('.edit-combo').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const comboId = parseInt(this.getAttribute('data-id'));
+                    editCombo(comboId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-combo').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const comboId = parseInt(this.getAttribute('data-id'));
+                    deleteCombo(comboId);
+                });
+            });
+        }
+
+        // Функция для получения названия типа карты
+        function getComboTypeName(type) {
+            const typeNames = {
+                'permanent': 'Постоянная',
+                'temporary': 'Временная',
+                'multiplier': 'Усилитель множителя',
+                'reward': 'Разовая награда'
+            };
+            return typeNames[type] || type;
+        }
+
+        // Функция для редактирования комбо-карты
+        function editCombo(id) {
+            const combo = gameData.combos.find(c => c.id === id);
+            if (!combo) return;
+            
+            // Заполняем форму данными карты
+            document.getElementById('combo-icon').value = combo.image;
+            document.getElementById('combo-name').value = combo.name;
+            document.getElementById('combo-description').value = combo.description;
+            document.getElementById('combo-price').value = combo.price;
+            document.getElementById('combo-type').value = combo.type;
+            document.getElementById('combo-max-level').value = combo.maxLevel;
+            
+            // Устанавливаем тип изображения
+            document.querySelectorAll('.image-option').forEach(opt => {
+                opt.classList.remove('active');
+                if (opt.getAttribute('data-type') === combo.imageType) {
+                    opt.classList.add('active');
+                }
+            });
+            toggleImageType(combo.imageType);
+            
+            // Показываем дополнительные поля в зависимости от типа
+            toggleComboFields(combo.type);
+            
+            if (combo.type === 'temporary') {
+                document.getElementById('combo-duration').value = combo.duration;
+            } else if (combo.type === 'multiplier') {
+                document.getElementById('combo-multiplier').value = combo.multiplier;
+            } else if (combo.type === 'reward') {
+                document.getElementById('combo-reward').value = combo.reward;
+            }
+            
+            // Показываем форму
+            document.getElementById('combo-form').style.display = 'block';
+            
+            // Сохраняем ID редактируемой карты
+            document.getElementById('combo-form').setAttribute('data-edit-id', id);
+        }
+
+        // Функция для удаления комбо-карты
+        function deleteCombo(id) {
+            if (confirm('Вы уверены, что хотите удалить эту комбо-карту?')) {
+                gameData.combos = gameData.combos.filter(c => c.id !== id);
+                updateUI();
+            }
+        }
+
+        // Функция для переключения типа изображения
+        function toggleImageType(type) {
+            if (type === 'icon') {
+                document.getElementById('icon-group').style.display = 'block';
+                document.getElementById('image-group').style.display = 'none';
+            } else {
+                document.getElementById('icon-group').style.display = 'none';
+                document.getElementById('image-group').style.display = 'block';
+            }
+        }
+
+        // Функция для переключения дополнительных полей формы
+        function toggleComboFields(type) {
+            document.getElementById('duration-group').style.display = type === 'temporary' ? 'block' : 'none';
+            document.getElementById('multiplier-group').style.display = type === 'multiplier' ? 'block' : 'none';
+            document.getElementById('reward-group').style.display = type === 'reward' ? 'block' : 'none';
+        }
+
+        // Функция для копирования реферальной ссылки
+        function copyReferralLink() {
+            const link = document.getElementById('referral-link-text').textContent;
+            navigator.clipboard.writeText(link).then(() => {
+                const btn = document.getElementById('copy-ref-link');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+
+        // Функция для приглашения друзей через Telegram
+        function inviteFriends() {
+            const link = `https://t.me/share/url?url=${encodeURIComponent(`https://t.me/hamster_combat_bot?start=${gameData.referral.code}`)}&text=${encodeURIComponent('Присоединяйся к Hamster Combat! Нажимай на хомяка и зарабатывай монеты! 🐹💰')}`;
+            
+            // В реальном приложении здесь будет вызов Telegram API
+            // Для демонстрации просто открываем в новом окне
+            window.open(link, '_blank');
+            
+            // Показываем сообщение об успехе
+            alert('Ссылка для приглашения скопирована! Поделись ею с друзьями и получай 10,000 монет за каждого!');
+        }
+
+        // Функция для добавления реферального друга
+        function addReferralFriend(friendName) {
+            // Генерируем случайные данные для нового друга
+            const newFriend = {
+                id: Math.max(0, ...gameData.friends.map(f => f.id)) + 1,
+                name: friendName,
+                level: 1,
+                coins: 1000,
+                avatar: "🐹",
+                isReferral: true
+            };
+            
+            gameData.friends.push(newFriend);
+            
+            // Начисляем награду
+            const reward = 10000;
+            gameData.coins += reward;
+            gameData.referral.earnedFromReferrals += reward;
+            
+            // Показываем уведомление
+            alert(`Поздравляем! Твой друг ${friendName} присоединился к игре! Ты получил ${formatNumber(reward)} монет!`);
+            
+            updateUI();
         }
 
         // Функция для автокликера
         function autoclick() {
-            if (gameData.autoclicker.level > 0) {
+            if (gameData.autoclicker.power > 0) {
                 gameData.coins += gameData.autoclicker.power * gameData.multiplier;
                 gameData.clicks += gameData.autoclicker.power;
                 updateUI();
-                saveGameData();
             }
         }
 
         // Инициализация при загрузке страницы
         document.addEventListener('DOMContentLoaded', function() {
-            // Применяем переводы
-            applyTranslations();
+            // Устанавливаем начальные значения
+            updateUI();
             
-            // Запускаем автокликер (если активирован)
+            // Запускаем автокликер
             setInterval(autoclick, 1000);
             
             // Обработчик клика по лапке
             const clicker = document.getElementById('clicker');
             clicker.addEventListener('click', function(e) {
+                // Добавляем монеты
                 let clickValue = 1 * gameData.multiplier;
+                
+                // Проверяем бонус комбо-карты "Хомяк-ниндзя"
+                const ninjaCombo = gameData.combos.find(c => c.id === 4 && c.owned);
+                if (ninjaCombo && Math.random() < 0.05) {
+                    clickValue *= 10;
+                }
+                
                 gameData.coins += clickValue;
                 gameData.clicks += 1;
                 
@@ -790,57 +1773,23 @@
                 clickEffect.style.top = (e.offsetY - 20) + 'px';
                 clicker.appendChild(clickEffect);
                 
+                // Удаляем эффект после анимации
                 setTimeout(() => {
                     clickEffect.remove();
                 }, 600);
                 
+                // Обновляем интерфейс
                 updateUI();
-                saveGameData();
-            });
-            
-            // Обработчик улучшения автокликера
-            document.getElementById('upgrade-autoclicker').addEventListener('click', function() {
-                if (gameData.autoclicker.level === 0) {
-                    // Активация автокликера
-                    if (gameData.coins >= gameData.autoclicker.cost) {
-                        gameData.coins -= gameData.autoclicker.cost;
-                        gameData.autoclicker.level = 1;
-                        gameData.autoclicker.power = 1;
-                        gameData.autoclicker.cost = Math.floor(gameData.autoclicker.cost * 2);
-                        updateUI();
-                        saveGameData();
-                    }
-                } else if (gameData.autoclicker.level < gameData.autoclicker.maxLevel) {
-                    // Улучшение автокликера
-                    if (gameData.coins >= gameData.autoclicker.cost) {
-                        gameData.coins -= gameData.autoclicker.cost;
-                        gameData.autoclicker.level++;
-                        gameData.autoclicker.power += 0.5;
-                        gameData.autoclicker.cost = Math.floor(gameData.autoclicker.cost * 1.8);
-                        updateUI();
-                        saveGameData();
-                    }
-                }
-            });
-            
-            // Обработчики смены языка
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    gameData.language = this.getAttribute('data-lang');
-                    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-                    applyTranslations();
-                    saveGameData();
-                });
             });
             
             // Обработчики вкладок
-            document.querySelectorAll('.tab').forEach(tab => {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
                 tab.addEventListener('click', function() {
                     const tabId = this.getAttribute('data-tab');
                     
                     // Убираем активный класс у всех вкладок
-                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    tabs.forEach(t => t.classList.remove('active'));
                     // Добавляем активный класс текущей вкладке
                     this.classList.add('active');
                     
@@ -854,55 +1803,186 @@
                 });
             });
             
-            // Обработчик кнопки профиля в шапке
+            // Обработчик кнопки профиля
             document.getElementById('profile-button').addEventListener('click', function() {
-                document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
-                document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+                // Скрываем все страницы
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
                 
-                document.querySelector('.tab[data-tab="profile-page"]').classList.add('active');
+                // Показываем страницу профиля
                 document.getElementById('profile-page').classList.add('active');
-            });
-            
-            // Обработчик изменения имени
-            document.getElementById('profile-name').addEventListener('change', function() {
-                gameData.username = this.value;
-                document.getElementById('username').textContent = this.value;
-                saveGameData();
+                
+                // Убираем активный класс у всех вкладок
+                document.querySelectorAll('.tab').forEach(tab => {
+                    tab.classList.remove('active');
+                });
             });
             
             // Обработчик кнопки выхода
             document.getElementById('logout-btn').addEventListener('click', function() {
                 if (confirm('Вы уверены, что хотите выйти?')) {
-                    tg.close();
+                    alert('Вы вышли из аккаунта');
                 }
             });
             
-            // Обработчик кнопки "Назад" в Telegram
-            tg.BackButton.onClick(function() {
-                if (document.getElementById('profile-page').classList.contains('active')) {
-                    // Возврат к игре из профиля
-                    document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
-                    document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
-                    
-                    document.querySelector('.tab[data-tab="game-page"]').classList.add('active');
-                    document.getElementById('game-page').classList.add('active');
-                    tg.BackButton.hide();
+            // Обработчик изменения имени
+            document.getElementById('profile-name').addEventListener('change', function() {
+                const newName = this.value;
+                document.getElementById('username').textContent = newName;
+            });
+            
+            // Обработчик кошелька
+            document.getElementById('connect-wallet').addEventListener('click', function() {
+                if (gameData.walletConnected) {
+                    gameData.walletConnected = false;
+                    gameData.walletAddress = null;
                 } else {
-                    tg.close();
+                    gameData.walletConnected = true;
+                    gameData.walletAddress = 'EQD__________________________________________';
+                }
+                updateWallet();
+            });
+            
+            // Обработчик улучшения автокликера
+            document.getElementById('upgrade-autoclicker').addEventListener('click', function() {
+                if (gameData.coins >= gameData.autoclicker.cost) {
+                    gameData.coins -= gameData.autoclicker.cost;
+                    gameData.autoclicker.level++;
+                    gameData.autoclicker.power += 0.5;
+                    gameData.autoclicker.cost = Math.floor(gameData.autoclicker.cost * 1.8);
+                    updateUI();
                 }
             });
             
-            // Показываем кнопку "Назад" только на странице профиля
-            document.getElementById('profile-page').addEventListener('click', function() {
-                tg.BackButton.show();
+            // Обработчики реферальной системы
+            document.getElementById('copy-ref-link').addEventListener('click', copyReferralLink);
+            document.getElementById('invite-friends-btn').addEventListener('click', inviteFriends);
+            
+            // Обработчики админки
+            document.getElementById('add-combo-btn').addEventListener('click', function() {
+                document.getElementById('combo-form').style.display = 'block';
+                document.getElementById('combo-form').removeAttribute('data-edit-id');
+                
+                // Сбрасываем форму
+                document.getElementById('combo-icon').value = '';
+                document.getElementById('combo-name').value = '';
+                document.getElementById('combo-description').value = '';
+                document.getElementById('combo-price').value = '';
+                document.getElementById('combo-type').value = 'permanent';
+                document.getElementById('combo-max-level').value = '0';
+                toggleComboFields('permanent');
+                
+                // Сбрасываем тип изображения
+                document.querySelectorAll('.image-option').forEach(opt => {
+                    opt.classList.remove('active');
+                    if (opt.getAttribute('data-type') === 'icon') {
+                        opt.classList.add('active');
+                    }
+                });
+                toggleImageType('icon');
             });
             
-            document.getElementById('game-page').addEventListener('click', function() {
-                tg.BackButton.hide();
+            document.getElementById('view-combos-btn').addEventListener('click', function() {
+                updateAdminCombosList();
             });
             
-            // Устанавливаем начальные значения
-            updateUI();
+            // Обработчики типа изображения
+            document.querySelectorAll('.image-option').forEach(opt => {
+                opt.addEventListener('click', function() {
+                    document.querySelectorAll('.image-option').forEach(o => o.classList.remove('active'));
+                    this.classList.add('active');
+                    toggleImageType(this.getAttribute('data-type'));
+                });
+            });
+            
+            document.getElementById('combo-type').addEventListener('change', function() {
+                toggleComboFields(this.value);
+            });
+            
+            document.getElementById('save-combo').addEventListener('click', function() {
+                const editId = document.getElementById('combo-form').getAttribute('data-edit-id');
+                const imageType = document.querySelector('.image-option.active').getAttribute('data-type');
+                const name = document.getElementById('combo-name').value;
+                const description = document.getElementById('combo-description').value;
+                const price = parseInt(document.getElementById('combo-price').value);
+                const type = document.getElementById('combo-type').value;
+                const maxLevel = parseInt(document.getElementById('combo-max-level').value);
+                
+                if (!name || !description || !price) {
+                    alert('Заполните все обязательные поля!');
+                    return;
+                }
+                
+                // Получаем изображение в зависимости от типа
+                let image = '';
+                if (imageType === 'icon') {
+                    image = document.getElementById('combo-icon').value || '🐹';
+                } else {
+                    // Для изображений - в демо используем иконку
+                    image = '🐹';
+                }
+                
+                const newCombo = {
+                    id: editId ? parseInt(editId) : Math.max(0, ...gameData.combos.map(c => c.id)) + 1,
+                    name,
+                    image,
+                    imageType,
+                    description,
+                    price,
+                    type,
+                    maxLevel,
+                    level: 0,
+                    owned: false
+                };
+                
+                // Добавляем дополнительные поля в зависимости от типа
+                if (type === 'temporary') {
+                    newCombo.duration = parseInt(document.getElementById('combo-duration').value) || 3600;
+                } else if (type === 'multiplier') {
+                    newCombo.multiplier = parseFloat(document.getElementById('combo-multiplier').value) || 1.5;
+                } else if (type === 'reward') {
+                    newCombo.reward = parseInt(document.getElementById('combo-reward').value) || 10000;
+                }
+                
+                if (editId) {
+                    // Обновляем существующую карту
+                    const index = gameData.combos.findIndex(c => c.id === parseInt(editId));
+                    if (index !== -1) {
+                        gameData.combos[index] = newCombo;
+                    }
+                } else {
+                    // Добавляем новую карту
+                    gameData.combos.push(newCombo);
+                }
+                
+                // Скрываем форму и обновляем интерфейс
+                document.getElementById('combo-form').style.display = 'none';
+                updateUI();
+            });
+            
+            document.getElementById('cancel-combo').addEventListener('click', function() {
+                document.getElementById('combo-form').style.display = 'none';
+            });
+
+            // Демонстрация: кнопка для тестирования реферальной системы
+            const demoButton = document.createElement('button');
+            demoButton.textContent = 'Демо: Добавить реферального друга';
+            demoButton.style.width = '100%';
+            demoButton.style.padding = '10px';
+            demoButton.style.marginTop = '10px';
+            demoButton.style.backgroundColor = 'var(--warning)';
+            demoButton.style.border = 'none';
+            demoButton.style.borderRadius = '5px';
+            demoButton.style.color = 'white';
+            demoButton.style.cursor = 'pointer';
+            demoButton.addEventListener('click', function() {
+                const friendName = prompt('Введите имя друга:');
+                if (friendName) {
+                    addReferralFriend(friendName);
+                }
+            });
+            document.getElementById('friends-page').appendChild(demoButton);
         });
     </script>
 </body>
